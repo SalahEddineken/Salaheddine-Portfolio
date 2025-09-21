@@ -13,6 +13,21 @@
   color-scheme: dark;
 }
 
+html {
+  background-color: #050816;
+}
+
+body {
+  background-color: #050816;
+  color: #fff;
+  min-height: 100vh;
+}
+
+#root {
+  background-color: #050816;
+  min-height: 100vh;
+}
+
 .hash-span {
   margin-top: -100px;
   padding-bottom: 100px;
@@ -58,29 +73,11 @@
 }
 
 @keyframes spin {
-  0%, 100% {
-    /* Box shadow styles */
+  0% {
+    transform: rotate(0deg);
   }
-  12.5% {
-    /* Box shadow styles */
-  }
-  25% {
-    /* Box shadow styles */
-  }
-  37.5% {
-    /* Box shadow styles */
-  }
-  50% {
-    /* Box shadow styles */
-  }
-  62.5% {
-    /* Box shadow styles */
-  }
-  75% {
-    /* Box shadow styles */
-  }
-  87.5% {
-    /* Box shadow styles */
+  100% {
+    transform: rotate(360deg);
   }
 }
 
@@ -149,6 +146,7 @@
 
 /* Additional utility classes */
 .foggy-glass {
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   background: rgba(255, 255, 255, 0.1);
 }

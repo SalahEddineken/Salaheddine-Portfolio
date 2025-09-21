@@ -21,22 +21,60 @@ const Navbar = () => {
 
   const renderNavLinks = (isSecondary) => (
     <ul className={`list-none ${isSecondary ? 'flex sm:hidden' : 'hidden sm:flex'} flex-row gap-6`}>
-      {navLinks.map((link) => (
-        <li
-          key={link.id}
-          className={`${
-            active === link.title ? 'text-white' : isSecondary ? 'text-secondary' : 'text-white'
-          } hover:text-white text-[20px] font-medium cursor-pointer`}
-          onClick={() => {
-            setActive(link.title);
-            if (isSecondary) {
-              setToggle(false);
-            }
-          }}
-        >
-          <a href={`#${link.id}`}>{link.title}</a>
-        </li>
-      ))}
+      {navLinks.map((link) => {
+        // Insert Projects before Contact
+        if (link.title === "Contact") {
+          return (
+            <React.Fragment key={link.id}>
+              <li
+                className={`${
+                  active === "Projects" ? 'text-white' : isSecondary ? 'text-secondary' : 'text-white'
+                } hover:text-white text-[20px] font-medium cursor-pointer`}
+                onClick={() => {
+                  setActive("Projects");
+                  if (isSecondary) {
+                    setToggle(false);
+                  }
+                  const el = document.getElementById("projects");
+                  if (el) el.scrollIntoView({ behavior: "smooth" });
+                }}
+              >
+                <a href="#projects">Projects</a>
+              </li>
+              <li
+                key={link.id}
+                className={`${
+                  active === link.title ? 'text-white' : isSecondary ? 'text-secondary' : 'text-white'
+                } hover:text-white text-[20px] font-medium cursor-pointer`}
+                onClick={() => {
+                  setActive(link.title);
+                  if (isSecondary) {
+                    setToggle(false);
+                  }
+                }}
+              >
+                <a href={`#${link.id}`}>{link.title}</a>
+              </li>
+            </React.Fragment>
+          );
+        }
+        return (
+          <li
+            key={link.id}
+            className={`${
+              active === link.title ? 'text-white' : isSecondary ? 'text-secondary' : 'text-white'
+            } hover:text-white text-[20px] font-medium cursor-pointer`}
+            onClick={() => {
+              setActive(link.title);
+              if (isSecondary) {
+                setToggle(false);
+              }
+            }}
+          >
+            <a href={`#${link.id}`}>{link.title}</a>
+          </li>
+        );
+      })}
       <li
         className={`text-${
           isSecondary ? 'secondary' : 'white'
@@ -67,9 +105,42 @@ const Navbar = () => {
             </p>
           </Link>
           <ul className="hidden sm:flex flex-row gap-10">
-            {navLinks.map((link, idx) => (
-              <React.Fragment key={link.id}>
-                <li>
+            {navLinks.map((link) => {
+              // Insert Projects before Contact
+              if (link.title === "Contact") {
+                return (
+                  <React.Fragment key={link.id}>
+                    <li>
+                      <a
+                        href="#projects"
+                        className={`${
+                          active === "Projects" ? "text-white" : "text-secondary"
+                        } hover:text-white text-[20px] font-medium cursor-pointer`}
+                        onClick={() => {
+                          setActive("Projects");
+                          const el = document.getElementById("projects");
+                          if (el) el.scrollIntoView({ behavior: "smooth" });
+                        }}
+                      >
+                        Projects
+                      </a>
+                    </li>
+                    <li key={link.id}>
+                      <a
+                        href={`#${link.id}`}
+                        className={`${
+                          active === link.title ? 'text-white' : 'text-secondary'
+                        } hover:text-white text-[20px] font-medium cursor-pointer`}
+                        onClick={() => setActive(link.title)}
+                      >
+                        {link.title}
+                      </a>
+                    </li>
+                  </React.Fragment>
+                );
+              }
+              return (
+                <li key={link.id}>
                   <a
                     href={`#${link.id}`}
                     className={`${
@@ -80,26 +151,8 @@ const Navbar = () => {
                     {link.title}
                   </a>
                 </li>
-                {/* Insert Projects nav item right after Work */}
-                {link.title === "Work" && (
-                  <li>
-                    <a
-                      href="#projects"
-                      className={`${
-                        active === "Projects" ? "text-white" : "text-secondary"
-                      } hover:text-white text-[20px] font-medium cursor-pointer`}
-                      onClick={() => {
-                        setActive("Projects");
-                        const el = document.getElementById("projects");
-                        if (el) el.scrollIntoView({ behavior: "smooth" });
-                      }}
-                    >
-                      Projects
-                    </a>
-                  </li>
-                )}
-              </React.Fragment>
-            ))}
+              );
+            })}
             <li className="text-white hover:text-secondary text-[20px] font-medium cursor-pointer">
               <button onClick={toggleResume}>Resume</button>
             </li>
@@ -107,7 +160,7 @@ const Navbar = () => {
           <div className="sm:hidden flex flex-1 justify-end items-center">
             <img
               src={toggle ? close : menu}
-              alt="menu"
+              alt={toggle ? "Close menu" : "Open menu"}
               className="w-[28px] h-[18px] object-contain cursor-pointer"
               onClick={() => setToggle(!toggle)}
             />

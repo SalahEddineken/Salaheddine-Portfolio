@@ -5,7 +5,6 @@ import emailjs from '@emailjs/browser';
 import { styles } from "../styles";
 import { SectionWrapper } from "../hoc";
 import { slideIn } from "../utils/motion";
-import "../index.css";
 
 const InputField = ({ label, value, onChange, placeholder, name, type }) => (
   <label className="flex flex-col">
@@ -17,6 +16,8 @@ const InputField = ({ label, value, onChange, placeholder, name, type }) => (
       onChange={onChange}
       placeholder={placeholder}
       className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium"
+      aria-label={label}
+      required
     />
   </label>
 );
@@ -48,7 +49,7 @@ const Contact = () => {
   };
 
   const validateEmail = (email) => {
-    const regex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
+    const regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     return regex.test(email);
   };
 

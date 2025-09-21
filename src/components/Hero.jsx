@@ -25,13 +25,8 @@ const Hero = () => {
           </p>
         </div>
       </div>
-
-      
     </section>
   );
 };
-
-
-
 
 export default Hero;

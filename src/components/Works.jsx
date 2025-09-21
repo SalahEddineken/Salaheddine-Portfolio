@@ -22,7 +22,7 @@ const ProjectCard = ({ name, description, tags, image, source_code_link }) => {
           <div className="relative w-full h-[230px] flex items-center justify-center bg-black-100 rounded-2xl overflow-hidden">
             <img
               src={image}
-              alt="project_image"
+              alt={`${name} project screenshot`}
               className="max-w-full max-h-full object-contain rounded-2xl"
             />
           </div>
@@ -51,13 +51,11 @@ const Works = () => {
         <p className={`${styles.sectionSubText} `}>My work</p>
         <h2 className={`${styles.sectionHeadText}`}>Projects</h2>
       </motion.div>
-      <div className="w-full flex">
-        <motion.p variants={fadeIn("", "", 0.1)} className="mt-3 text-secondary text-[17px] max-w-3xl leading-[30px]">
-          Following projects showcase my skills and experience through examples
-          of my work. Each project is briefly described with links to code
-          repositories in it.
-        </motion.p>
-      </div>
+      <motion.p variants={fadeIn("", "", 0.1)} className="mt-3 text-secondary text-[17px] max-w-3xl leading-[30px]">
+        Following projects showcase my skills and experience through examples
+        of my work. Each project is briefly described with links to code
+        repositories in it.
+      </motion.p>
       <div className="mt-20 flex flex-wrap gap-7">
         {projects.map((project, index) => (
           <ProjectCard key={`project-${index}`} {...project} />

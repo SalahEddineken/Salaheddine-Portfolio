@@ -1,16 +1,6 @@
 import React from 'react';
 import { BrowserRouter as Router } from 'react-router-dom';
-import { Suspense } from 'react';
-import { Canvas } from '@react-three/fiber';
-import { OrbitControls, Sphere, MeshDistortMaterial } from '@react-three/drei';
-import {
-  EarthCanvas,
-  BallCanvas,
-  ComputersCanvas,
-  StarsCanvas,
-} from './components';
 import { Navbar, Hero, About, Works, Experience, Contact } from './components';
-import { SectionWrapper } from './hoc';
 
 const App = () => {
   return (
